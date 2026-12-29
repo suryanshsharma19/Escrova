@@ -1,0 +1,43 @@
+# env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Java / Maven / STS
+target/
+.classpath
+.project
+.settings/
+.metadata/
+.apt_generated
+.factorypath
+.springBeans
+.sts4-cache
+*.iml
+*.iws
+*.ipr
+.mvn/wrapper/maven-wrapper.jar
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Logs / temp
+*.log
+logs/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

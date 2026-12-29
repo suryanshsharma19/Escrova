@@ -1,0 +1,30 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: marketplace-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:marketplace_db}
+    username: ${DB_USER:marketplace_svc}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID}
+  key-secret: ${RAZORPAY_KEY_SECRET}
+
+logging:
+  url: ${LOGGING_URL:http://localhost:8085}
+  key: ${INTERNAL_LOG_KEY}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

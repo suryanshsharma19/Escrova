@@ -1,0 +1,129 @@
+erDiagram
+    %% ===== user-service =====
+    USERS {
+        uuid id PK
+        string email UK
+        string password_hash
+        string role "CLIENT / FREELANCER / ADMIN"
+        string display_name
+        string headline
+        text bio
+        jsonb skills
+        bigint hourly_rate_paise
+        boolean enabled
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    %% ===== marketplace-service (jobs, contracts, milestones, escrow, ledger) =====
+    JOBS ||--o{ PROPOSALS : "receives"
+    JOBS ||--o{ CONTRACTS : "results in"
+    PROPOSALS ||--o| CONTRACTS : "accepted as"
+    CONTRACTS ||--|{ MILESTONES : "contains"
+    CONTRACTS ||--o{ LEDGER_ENTRIES : "money movements"
+    MILESTONES ||--o{ LEDGER_ENTRIES : "release or refund"
+
+    JOBS {
+        uuid id PK
+        uuid client_id "ref users.id"
+        string title
+        text description
+        bigint budget_paise
+        jsonb skills
+        date deadline
+        string status "OPEN / HIRED / CLOSED / CANCELLED"
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    PROPOSALS {
+        uuid id PK
+        uuid job_id FK
+        uuid freelancer_id "ref users.id"
+        text cover_letter
+        bigint price_paise
+        int duration_days
+        string status "SUBMITTED / ACCEPTED / REJECTED / WITHDRAWN"
+        timestamptz created_at
+    }
+    CONTRACTS {
+        uuid id PK
+        uuid job_id FK
+        uuid proposal_id FK
+        uuid client_id "ref users.id"
+        uuid freelancer_id "ref users.id"
+        bigint total_paise
+        int platform_fee_bps
+        string status "PENDING_FUNDING / ACTIVE / IN_DISPUTE / COMPLETED / CANCELLED"
+        string razorpay_order_id UK
+        string razorpay_payment_id UK
+        bigint funded_paise "escrow in"
+        bigint released_paise "escrow out to freelancer and fee"
+        bigint refunded_paise "escrow out to client"
+        timestamptz funded_at
+        timestamptz completed_at
+        timestamptz cancelled_at
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    MILESTONES {
+        uuid id PK
+        uuid contract_id FK
+        int seq_no
+        string title
+        text description
+        jsonb acceptance_criteria
+        bigint amount_paise
+        date due_date
+        string status "PENDING / IN_PROGRESS / SUBMITTED / APPROVED / RELEASED / DISPUTED / REFUNDED / CANCELLED"
+        int revision_count
+        jsonb submissions "history: message, links, feedback, status, times"
+        jsonb dispute "null or reason, resolution, split amount, admin, times"
+        timestamptz submitted_at
+        timestamptz approved_at
+        timestamptz released_at
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    LEDGER_ENTRIES {
+        uuid id PK
+        uuid txn_id "groups the legs of one operation"
+        string type "DEPOSIT / RELEASE / REFUND / WITHDRAWAL"
+        uuid contract_id FK
+        uuid milestone_id FK
+        string account_type "EXTERNAL / CONTRACT_ESCROW / USER_WALLET / PLATFORM_REVENUE"
+        uuid account_id "contract id or user id, null for EXTERNAL and PLATFORM"
+        bigint amount_paise "signed, each txn sums to zero"
+        string reference "razorpay payment or refund id"
+        timestamptz created_at
+    }
+
+    %% ===== chat-service =====
+    MESSAGES {
+        uuid id PK
+        uuid contract_id "ref contracts.id"
+        uuid sender_id "ref users.id"
+        text body
+        timestamptz sent_at
+    }
+    NOTIFICATIONS {
+        uuid id PK
+        uuid user_id "ref users.id"
+        string type
+        string title
+        string body
+        string link
+        boolean is_read
+        string source_event_id
+        timestamptz created_at
+    }
+
+    %% ===== cross-service LOGICAL references (no DB foreign keys) =====
+    USERS ||..o{ JOBS : "posts"
+    USERS ||..o{ PROPOSALS : "submits"
+    USERS ||..o{ CONTRACTS : "party to"
+    USERS ||..o{ MESSAGES : "sends"
+    USERS ||..o{ NOTIFICATIONS : "receives"
+    CONTRACTS ||..o{ MESSAGES : "chat per contract"

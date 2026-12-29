@@ -1,0 +1,9 @@
+bin/
+obj/
+target/
+.git
+.settings/
+.classpath
+.project
+.env
+*.log

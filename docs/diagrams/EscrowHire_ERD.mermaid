@@ -1,0 +1,285 @@
+erDiagram
+    %% ============ user-service (schema users_db) ============
+    USERS ||--o| PROFILES : "has profile"
+    USERS ||--o{ REFRESH_TOKENS : "owns"
+
+    USERS {
+        uuid id PK
+        string email UK
+        string password_hash
+        string role "CLIENT / FREELANCER / ADMIN"
+        boolean enabled
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    PROFILES {
+        uuid user_id PK, FK
+        string display_name
+        string headline
+        text bio
+        jsonb skills
+        bigint hourly_rate_paise
+        string avatar_url
+        timestamptz updated_at
+    }
+    REFRESH_TOKENS {
+        uuid id PK
+        uuid user_id FK
+        string token_hash UK
+        timestamptz expires_at
+        boolean revoked
+        timestamptz created_at
+    }
+
+    %% ============ core-service (schema core_db) ============
+    JOBS ||--o{ PROPOSALS : "receives"
+    JOBS ||--o{ CONTRACTS : "results in"
+    PROPOSALS ||--o| CONTRACTS : "accepted as"
+    CONTRACTS ||--|{ MILESTONES : "contains"
+    MILESTONES ||--o{ MILESTONE_SUBMISSIONS : "has"
+    MILESTONES ||--o{ DISPUTES : "may have"
+    CONTRACTS ||--o{ ACTIVITY_LOG : "records"
+
+    JOBS {
+        uuid id PK
+        uuid client_id "ref users.id"
+        string title
+        text description
+        bigint budget_paise
+        jsonb skills
+        date deadline
+        string status "OPEN / HIRED / CLOSED / CANCELLED"
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    PROPOSALS {
+        uuid id PK
+        uuid job_id FK
+        uuid freelancer_id "ref users.id"
+        text cover_letter
+        bigint price_paise
+        int duration_days
+        string status "SUBMITTED / ACCEPTED / REJECTED / WITHDRAWN"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    CONTRACTS {
+        uuid id PK
+        uuid job_id FK
+        uuid proposal_id FK
+        uuid client_id "ref users.id"
+        uuid freelancer_id "ref users.id"
+        bigint total_paise
+        int platform_fee_bps
+        string status "PENDING_FUNDING / ACTIVE / IN_DISPUTE / COMPLETED / CANCELLED"
+        string cancel_reason
+        timestamptz funded_at
+        timestamptz completed_at
+        timestamptz cancelled_at
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    MILESTONES {
+        uuid id PK
+        uuid contract_id FK
+        int seq_no
+        string title
+        text description
+        jsonb acceptance_criteria
+        bigint amount_paise
+        date due_date
+        string status "PENDING / IN_PROGRESS / SUBMITTED / APPROVED / RELEASED / DISPUTED / REFUNDED / CANCELLED"
+        int revision_count
+        timestamptz started_at
+        timestamptz approved_at
+        timestamptz released_at
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    MILESTONE_SUBMISSIONS {
+        uuid id PK
+        uuid milestone_id FK
+        int submission_no
+        text message
+        jsonb attachments
+        string status "PENDING_REVIEW / APPROVED / CHANGES_REQUESTED"
+        text reviewer_feedback
+        timestamptz submitted_at
+        timestamptz reviewed_at
+    }
+    DISPUTES {
+        uuid id PK
+        uuid milestone_id FK
+        uuid contract_id "denormalised for admin queries"
+        uuid raised_by "ref users.id"
+        text reason
+        string status "OPEN / RESOLVED"
+        string resolution "RELEASE / REFUND / SPLIT"
+        bigint split_to_freelancer_paise
+        uuid resolved_by "ref users.id (admin)"
+        text resolution_note
+        timestamptz created_at
+        timestamptz resolved_at
+    }
+    ACTIVITY_LOG {
+        uuid id PK
+        uuid contract_id FK
+        uuid actor_id "ref users.id or system"
+        string type
+        jsonb metadata
+        timestamptz created_at
+    }
+    CORE_OUTBOX_EVENTS {
+        uuid id PK
+        string aggregate_type
+        uuid aggregate_id
+        string event_type
+        jsonb payload
+        boolean published
+        timestamptz created_at
+        timestamptz published_at
+    }
+    CORE_PROCESSED_EVENTS {
+        uuid event_id PK
+        string consumer
+        timestamptz processed_at
+    }
+
+    %% ============ payment-service (schema payment_db) ============
+    PAYMENTS ||--o{ REFUNDS : "refunded by"
+    LEDGER_TRANSACTIONS ||--|{ LEDGER_ENTRIES : "consists of"
+    LEDGER_TRANSACTIONS ||--o| WITHDRAWALS : "records"
+
+    PAYMENTS {
+        uuid id PK
+        uuid contract_id "ref core.contracts.id"
+        uuid client_id "ref users.id"
+        string razorpay_order_id UK
+        string razorpay_payment_id UK
+        bigint amount_paise
+        string currency
+        string status "CREATED / PAID / FAILED / PARTIALLY_REFUNDED / REFUNDED"
+        string failure_reason
+        timestamptz created_at
+        timestamptz paid_at
+    }
+    LEDGER_TRANSACTIONS {
+        uuid id PK
+        string type "DEPOSIT / RELEASE / REFUND / WITHDRAWAL"
+        uuid contract_id "ref core.contracts.id"
+        uuid milestone_id "ref core.milestones.id, nullable"
+        string reference "payment id, refund id or event id"
+        timestamptz created_at
+    }
+    LEDGER_ENTRIES {
+        uuid id PK
+        uuid txn_id FK
+        string account_type "EXTERNAL / CONTRACT_ESCROW / USER_WALLET / PLATFORM_REVENUE"
+        uuid account_id "contract id or user id, null for EXTERNAL and PLATFORM"
+        bigint amount_paise "signed, each txn sums to zero"
+        timestamptz created_at
+    }
+    ESCROW_ACCOUNTS {
+        uuid contract_id PK "ref core.contracts.id"
+        bigint funded_paise
+        bigint released_paise
+        bigint refunded_paise
+        bigint version
+        timestamptz updated_at
+    }
+    WALLETS {
+        uuid user_id PK "ref users.id"
+        bigint balance_paise
+        bigint version
+        timestamptz updated_at
+    }
+    REFUNDS {
+        uuid id PK
+        uuid payment_id FK
+        uuid contract_id
+        uuid milestone_id "nullable"
+        string razorpay_refund_id UK
+        bigint amount_paise
+        string status "PENDING / PROCESSED / FAILED"
+        string reason
+        timestamptz created_at
+        timestamptz processed_at
+    }
+    WITHDRAWALS {
+        uuid id PK
+        uuid user_id "ref users.id"
+        uuid txn_id FK
+        bigint amount_paise
+        string status "REQUESTED / PROCESSED"
+        timestamptz created_at
+    }
+    WEBHOOK_EVENTS {
+        string event_id PK
+        string type
+        boolean processed
+        timestamptz received_at
+        timestamptz processed_at
+    }
+    PAYMENT_OUTBOX_EVENTS {
+        uuid id PK
+        string aggregate_type
+        uuid aggregate_id
+        string event_type
+        jsonb payload
+        boolean published
+        timestamptz created_at
+        timestamptz published_at
+    }
+    PAYMENT_PROCESSED_EVENTS {
+        uuid event_id PK
+        string consumer
+        timestamptz processed_at
+    }
+
+    %% ============ chat-service (schema chat_db) ============
+    CONVERSATIONS ||--o{ MESSAGES : "contains"
+
+    CONVERSATIONS {
+        uuid id PK
+        uuid contract_id UK "ref core.contracts.id"
+        uuid client_id "ref users.id"
+        uuid freelancer_id "ref users.id"
+        timestamptz created_at
+    }
+    MESSAGES {
+        uuid id PK
+        uuid conversation_id FK
+        uuid sender_id "ref users.id"
+        text body
+        timestamptz sent_at
+    }
+    NOTIFICATIONS {
+        uuid id PK
+        uuid user_id "ref users.id"
+        string type
+        string title
+        string body
+        string link
+        boolean is_read
+        string source_event_id
+        timestamptz created_at
+    }
+
+    %% ============ cross-service LOGICAL references (no DB foreign keys) ============
+    USERS ||..o{ JOBS : "posts (client_id)"
+    USERS ||..o{ PROPOSALS : "submits (freelancer_id)"
+    USERS ||..o{ CONTRACTS : "hires (client_id)"
+    USERS ||..o{ CONTRACTS : "works on (freelancer_id)"
+    USERS ||..o{ DISPUTES : "raises (raised_by)"
+    CONTRACTS ||..o{ PAYMENTS : "funded by"
+    CONTRACTS ||..o| ESCROW_ACCOUNTS : "holds"
+    CONTRACTS ||..o{ LEDGER_TRANSACTIONS : "moves money"
+    MILESTONES ||..o{ LEDGER_TRANSACTIONS : "released or refunded by"
+    USERS ||..o| WALLETS : "owns"
+    USERS ||..o{ WITHDRAWALS : "requests"
+    CONTRACTS ||..o| CONVERSATIONS : "has chat"
+    USERS ||..o{ MESSAGES : "sends"
+    USERS ||..o{ NOTIFICATIONS : "receives"

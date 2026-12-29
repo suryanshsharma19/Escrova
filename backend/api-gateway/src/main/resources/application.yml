@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # Spring Boot 4 / Spring Cloud 2025.1+ WebFlux prefix.
+      # If you switch to Spring Boot 3.5 / Spring Cloud 2025.0, move `routes:` directly under `spring.cloud.gateway:`.
+      server:
+        webflux:
+          routes:
+            - id: user-service
+              uri: ${USER_SERVICE_URL:http://localhost:8081}
+              predicates:
+                - Path=/api/auth/**, /api/users/**
+            - id: marketplace-service
+              uri: ${MARKETPLACE_SERVICE_URL:http://localhost:8082}
+              predicates:
+                - Path=/api/jobs/**, /api/proposals/**, /api/contracts/**, /api/milestones/**, /api/payments/**
+            - id: chat-service
+              uri: ${CHAT_SERVICE_URL:http://localhost:8084}
+              predicates:
+                - Path=/api/chat/**, /api/notifications/**
+            - id: logging-service
+              uri: ${LOGGING_SERVICE_URL:http://localhost:8085}
+              predicates:
+                - Path=/api/logs/**
+              filters:
+                - RewritePath=/api/logs, /logs
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

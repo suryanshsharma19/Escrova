@@ -1,0 +1,3 @@
+CREATE DATABASE users_db;
+CREATE DATABASE marketplace_db;
+CREATE DATABASE chat_db;
