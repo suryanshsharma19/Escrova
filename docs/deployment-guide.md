@@ -29,8 +29,8 @@ sudo adduser deploy && sudo usermod -aG docker deploy
 ## 3. Get the Application
 ```bash
 sudo -iu deploy
-git clone https://github.com/<your-org>/escrowhire.git
-cd escrowhire
+git clone https://github.com/<your-org>/escrova.git
+cd escrova
 cp .env.example .env
 nano .env        # production values; never reuse dev secrets
 ```

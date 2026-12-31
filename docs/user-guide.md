@@ -1,9 +1,9 @@
 # User Guide
 
-How to use EscrowHire, organised by role.
+How to use Escrova, organised by role.
 
 ## 1. Overview
-EscrowHire protects both sides of a freelance job:
+Escrova protects both sides of a freelance job:
 - **Clients** pay up front into escrow; money is only released when they approve the work.
 - **Freelancers** know the money is already secured before they start.
 

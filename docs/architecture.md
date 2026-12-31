@@ -1,8 +1,8 @@
-# EscrowHire: Pre-Project Preparation & Architecture Blueprint
+# Escrova: Pre-Project Preparation & Architecture Blueprint
 
 | | |
 |---|---|
-| **Project** | EscrowHire, a freelance marketplace with milestone-based escrow |
+| **Project** | Escrova, a freelance marketplace with milestone-based escrow |
 | **Document version** | 1.0 (draft for team approval) |
 | **Date** | 3 December 2026 |
 | **Team** | 2 developers |
@@ -45,7 +45,7 @@
 In online freelancing, trust is the central problem. Clients fear paying upfront for work that is never delivered. Freelancers fear delivering work and never being paid. Both sides need a neutral party that holds the money until agreed work is accepted.
 
 ### 1.2 Solution Summary
-EscrowHire is a web platform where:
+Escrova is a web platform where:
 1. A **client** posts a job; **freelancers** submit proposals; the client hires one.
 2. A **contract** is created with defined **milestones**, each with a deliverable, acceptance criteria and an amount.
 3. The client **funds the full contract amount into escrow** through Razorpay.
@@ -294,7 +294,7 @@ flowchart LR
 
 Internal calls use Spring `RestClient` (or OpenFeign) with timeouts and Resilience4j circuit breakers.
 
-**Asynchronous (RabbitMQ, topic exchange `escrowhire.events`)**
+**Asynchronous (RabbitMQ, topic exchange `escrova.events`)**
 
 | Event (routing key) | Producer | Consumers | Meaning |
 |---|---|---|---|
@@ -793,7 +793,7 @@ IntelliJ IDEA, VS Code, Git + GitHub (private repo, branch protection on `main`)
 **Monorepo** (simplest for two people: one clone, one PR flow, one Compose file).
 
 ```
-escrowhire/
+escrova/
 ├── README.md                    # overview, setup in <15 min, demo credentials
 ├── .env.example                 # all environment variables, no real secrets
 ├── docker-compose.yml           # full stack
@@ -836,7 +836,7 @@ escrowhire/
 ### 13.1 Package Layout (every service)
 
 ```
-com.escrowhire.<service>
+com.escrova.<service>
 ├── config/            # security, rabbit, web, openapi, scheduling config
 ├── controller/        # REST controllers (thin): map HTTP to service calls
 ├── service/           # business logic and transaction boundaries

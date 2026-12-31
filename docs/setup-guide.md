@@ -20,8 +20,8 @@ Hardware: 8 GB RAM recommended (several JVMs plus Docker).
 
 ## 2. Get the Code
 ```bash
-git clone https://github.com/<your-org>/escrowhire.git
-cd escrowhire
+git clone https://github.com/<your-org>/escrova.git
+cd escrova
 ```
 
 ## 3. Razorpay Test Setup

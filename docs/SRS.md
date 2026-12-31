@@ -1,5 +1,5 @@
 # Software Requirements Specification (SRS)
-**Project:** EscrowHire, a freelance marketplace with milestone-based escrow
+**Project:** Escrova, a freelance marketplace with milestone-based escrow
 **Version:** 1.0 | **Status:** Draft for approval | **Date:** 4 December 2026
 
 ## Revision History
@@ -12,10 +12,10 @@
 ## 1. Introduction
 
 ### 1.1 Purpose
-This document specifies the functional and non-functional requirements of EscrowHire. It is intended for the development team, evaluators and anyone maintaining the system.
+This document specifies the functional and non-functional requirements of Escrova. It is intended for the development team, evaluators and anyone maintaining the system.
 
 ### 1.2 Scope
-EscrowHire lets clients hire freelancers and pay them securely. Client funds are held in a software-modelled escrow and released per milestone upon client approval. The system provides job posting, proposals, contracts, milestone tracking, payments through Razorpay (test mode), real-time chat and notifications, and admin dispute resolution.
+Escrova lets clients hire freelancers and pay them securely. Client funds are held in a software-modelled escrow and released per milestone upon client approval. The system provides job posting, proposals, contracts, milestone tracking, payments through Razorpay (test mode), real-time chat and notifications, and admin dispute resolution.
 
 Out of scope: real bank payouts, KYC, multi-currency, tax invoicing, native mobile apps, video calls.
 
@@ -138,7 +138,7 @@ Responsive web UI with role-based navigation, clear status badges for jobs, cont
 | Razorpay Orders and Checkout | Create payment orders; client-side checkout |
 | Razorpay Webhooks | `payment.captured` / `order.paid`, `refund.processed`; HMAC-SHA256 signature in `X-Razorpay-Signature` |
 | Razorpay Refunds | Full and partial refunds on a payment ID |
-| RabbitMQ | Topic exchange `escrowhire.events` for inter-service events |
+| RabbitMQ | Topic exchange `escrova.events` for inter-service events |
 | PostgreSQL | One schema per service |
 
 ### 4.3 Communication Interfaces

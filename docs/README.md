@@ -1,4 +1,4 @@
-# EscrowHire
+# Escrova
 
 > A freelance marketplace with **milestone-based escrow**, real-time chat and Razorpay payments, built as a microservices system with Spring Boot and React.
 
@@ -7,7 +7,7 @@
 ---
 
 ## Table of Contents
-1. [What is EscrowHire?](#1-what-is-escrowhire)
+1. [What is Escrova?](#1-what-is-escrova)
 2. [Key Features](#2-key-features)
 3. [How the Money Flows](#3-how-the-money-flows)
 4. [Architecture at a Glance](#4-architecture-at-a-glance)
@@ -23,11 +23,11 @@
 
 ---
 
-## 1. What is EscrowHire?
+## 1. What is Escrova?
 Clients and freelancers often do not trust each other: clients fear paying for work that never arrives, and freelancers fear delivering work
 
 
-and never being paid. EscrowHire solves this by **holding the client's payment in escrow** and **releasing it milestone by milestone** as the client approves the delivered work.
+and never being paid. Escrova solves this by **holding the client's payment in escrow** and **releasing it milestone by milestone** as the client approves the delivered work.
 
 ## 2. Key Features
 - **Roles:** Client, Freelancer, Admin (JWT authentication).
@@ -87,8 +87,8 @@ Full detail: [docs/architecture.md](docs/architecture.md).
 
 ```bash
 # 1. Clone
-git clone https://github.com/<your-org>/escrowhire.git
-cd escrowhire
+git clone https://github.com/<your-org>/escrova.git
+cd escrova
 
 # 2. Configure
 cp .env.example .env        # then fill in the Razorpay test keys and secrets
@@ -108,9 +108,9 @@ Detailed instructions, IDE-based development and troubleshooting: [docs/setup-gu
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | admin@escrowhire.test | `Admin@123` |
-| Client | client1@escrowhire.test | `Client@123` |
-| Freelancer | freelancer1@escrowhire.test | `Freelancer@123` |
+| Admin | admin@escrova.test | `Admin@123` |
+| Client | client1@escrova.test | `Client@123` |
+| Freelancer | freelancer1@escrova.test | `Freelancer@123` |
 
 > These are development credentials. Never use them in a real deployment.
 
@@ -133,7 +133,7 @@ Never commit `.env`.
 
 ## 8. Project Structure
 ```
-escrowhire/
+escrova/
 ├── backend/        api-gateway, user-service, core-service, payment-service, chat-service, common
 ├── frontend/       React + TypeScript SPA
 ├── infra/          nginx, rabbitmq definitions, postgres init

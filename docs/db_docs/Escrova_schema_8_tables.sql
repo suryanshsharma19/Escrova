@@ -1,4 +1,4 @@
--- EscrowHire: 8-table schema (PostgreSQL 16)
+-- Escrova: 8-table schema (PostgreSQL 16)
 -- Logical ownership: users -> user-service | jobs..ledger_entries -> marketplace-service | messages, notifications -> chat-service
 
 CREATE TABLE users (

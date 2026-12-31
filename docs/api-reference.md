@@ -30,7 +30,7 @@ Query: `?page=0&size=20&sort=createdAt,desc`
 ### Errors (RFC 7807)
 ```json
 {
-  "type": "https://escrowhire.dev/problems/invalid-state-transition",
+  "type": "https://escrova.dev/problems/invalid-state-transition",
   "title": "Invalid state transition",
   "status": 409,
   "detail": "Milestone is APPROVED and cannot be approved again.",
@@ -63,17 +63,17 @@ Retry-prone operations (approve, release, funding) are idempotent by design: rep
 
 ### POST `/auth/register`
 ```json
-{ "email": "client1@escrowhire.test", "password": "Client@123", "displayName": "Asha Rao", "role": "CLIENT" }
+{ "email": "client1@escrova.test", "password": "Client@123", "displayName": "Asha Rao", "role": "CLIENT" }
 ```
 **201**
 ```json
-{ "id": "5b2e...", "email": "client1@escrowhire.test", "role": "CLIENT" }
+{ "id": "5b2e...", "email": "client1@escrova.test", "role": "CLIENT" }
 ```
 Errors: `409` email exists, `400` weak password.
 
 ### POST `/auth/login`
 ```json
-{ "email": "client1@escrowhire.test", "password": "Client@123" }
+{ "email": "client1@escrova.test", "password": "Client@123" }
 ```
 **200**
 ```json
@@ -277,7 +277,7 @@ Subscribing to a contract topic you are not a party to is rejected.
 
 ## 8. Internal Events (RabbitMQ)
 
-Exchange: `escrowhire.events` (topic). Envelope for every event:
+Exchange: `escrova.events` (topic). Envelope for every event:
 ```json
 { "eventId": "uuid", "type": "milestone.approved", "occurredAt": "2026-12-19T12:00:00Z",
   "traceId": "c0ffee-1234", "payload": { ... } }

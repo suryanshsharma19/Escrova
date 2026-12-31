@@ -1,4 +1,4 @@
-# Contributing to EscrowHire
+# Contributing to Escrova
 
 This guide keeps a two-person team consistent. Read it once, then follow it.
 

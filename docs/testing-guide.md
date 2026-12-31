@@ -25,7 +25,7 @@ mvn -pl payment-service -am verify          # one service
 cd frontend && npm test && npm run lint
 
 # end-to-end (stack running via docker compose up -d)
-newman run docs/api/escrowhire.postman_collection.json -e docs/api/local.postman_environment.json
+newman run docs/api/escrova.postman_collection.json -e docs/api/local.postman_environment.json
 
 # load
 k6 run load-tests/read-endpoints.js

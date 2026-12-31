@@ -1,11 +1,11 @@
-# EscrowHire: 8-Table Database Design
+# Escrova: 8-Table Database Design
 
 | | |
 |---|---|
 | **Constraint** | Maximum 7 to 8 tables for the whole project (project guide requirement) |
 | **Result** | **8 tables**, every core feature kept |
 | **Database** | PostgreSQL 16 |
-| **Companion files** | `EscrowHire_ERD_8_Tables.mermaid` (diagram) and `schema.sql` (the DDL below, ready for a Flyway `V1__init.sql`) |
+| **Companion files** | `Escrova_ERD_8_Tables.mermaid` (diagram) and `schema.sql` (the DDL below, ready for a Flyway `V1__init.sql`) |
 
 > This is the **real, implementable** schema. Build exactly this, and show exactly this in your report and viva. The earlier 25-table design is kept only as a reference in `erd-reference-25-tables.md`.
 
@@ -300,7 +300,7 @@ If your guide's limit is strictly **7**, the only clean cut left is `notificatio
 ## 10. DDL (PostgreSQL)
 
 ```sql
--- EscrowHire: 8-table schema (PostgreSQL 16)
+-- Escrova: 8-table schema (PostgreSQL 16)
 -- Logical ownership: users -> user-service | jobs..ledger_entries -> marketplace-service | messages, notifications -> chat-service
 
 CREATE TABLE users (

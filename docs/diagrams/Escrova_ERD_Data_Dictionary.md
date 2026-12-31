@@ -1,11 +1,11 @@
-# EscrowHire: Complete Entity-Relationship Design
+# Escrova: Complete Entity-Relationship Design
 
 | | |
 |---|---|
 | **Version** | 1.0 |
 | **Scope** | All 4 service schemas (25 tables) |
 | **Database** | PostgreSQL 16, one schema per service, migrations through Flyway |
-| **Companion file** | `EscrowHire_ERD.mermaid` (the full diagram in one piece) |
+| **Companion file** | `Escrova_ERD.mermaid` (the full diagram in one piece) |
 
 > This document refines §7 of the architecture blueprint. Differences from the blueprint are listed in [section 9](#9-changes-from-the-blueprint).
 
@@ -52,7 +52,7 @@
 
 ## 3. Complete ERD (all services)
 
-The same diagram is available as a standalone file: `EscrowHire_ERD.mermaid`.
+The same diagram is available as a standalone file: `Escrova_ERD.mermaid`.
 
 ```mermaid
 erDiagram
